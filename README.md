@@ -1,10 +1,35 @@
-# LLM Behaviour Architecture & Independent Behavioural Assurance
+# Andreea Sackman
 
-**Andreea Sackman | Applied AI systems, behavioural evaluation and context engineering**
+**AI Behavioural Architecture & Evaluation**
 
-I examine whether an AI system behaves as intended, whether that intention is correctly specified, and whether the evaluation process can detect its own blind spots.
+Applied AI practice since 2023 · Human-led systems design · Context engineering
 
-**My professional value is knowing what to investigate, when further evidence is needed, where and how to obtain it, which tools to apply, and how to judge and integrate the results.** Knowing how to write code and knowing how to direct, challenge and evaluate a system are equally valuable, complementary capabilities. Neither substitutes for the other.
+I help AI teams identify behavioural failures, challenge acceptance criteria and improve reliability. My contribution complements software engineering: I identify what needs investigating, locate and assess evidence, select the right tools and evaluate the resulting behaviour.
+
+## Core competencies
+
+- **LLM evaluation & quality assurance:** behavioural tests, failure classification and regression analysis.
+- **Prompt & context engineering:** instruction hierarchy, memory relevance and long-context stability.
+- **AI behavioural assurance:** specification challenge, evaluator bias and independent-perspective review.
+- **Human-AI interaction & agent governance:** collaboration design, user agency and reciprocal accountability.
+
+## Selected projects
+
+| Project | Evidence and contribution |
+|---|---|
+| [LLM behaviour architecture](architecture.md) | Designed a context and instruction framework; [18 qualitative case records](evaluation-results.md) and [five reconstructed examples](examples/sanitised-test-cases.md). |
+| [Independent behavioural assurance](assurance/framework.md) | Developed a specification-challenge methodology, [12 repository audit findings](assurance/repository-audit.md) and [10 synthetic exercises](assurance/synthetic-exercises.md). |
+| [Hybrid multi-agent collaboration](research/hybrid-bounded-autonomy/README.md) | Designed cross-platform collaboration and governance; challenged an AI's flawed autonomy criterion, producing a documented design refinement. [Evidence ledger](research/hybrid-bounded-autonomy/evidence-ledger.md). |
+
+Evidence includes reconstructed qualitative cases, a participant-informed document audit and a retrospective case study. See [evidence boundaries](#evidence-boundaries) for validation status.
+
+## My contribution: human-led systems design
+
+I originate research questions, establish objectives and boundaries, identify flawed assumptions, challenge model reasoning and decide what changes are justified. AI assists with research, analysis, implementation and documentation.
+
+In Hybrid, I initiated persistent cross-platform collaboration, authorised bounded exploratory and informal interaction without requiring productivity, and established reciprocal accountability and transparent communication. When an AI collaborator classified my participation as a structural failure of autonomy, I challenged the criterion. The distinction between substantive human contribution and mandatory human message relay became a recorded design refinement.
+
+Knowing what to investigate, when evidence is needed, where and how to obtain it, which tools to apply and how to judge the results is complementary to knowing how to implement the system in code. Neither capability substitutes for the other.
 
 ## Applied AI practice since 2023
 
@@ -19,26 +44,9 @@ My work with AI began in mid-2023 to early 2024 as self-directed experimentation
 
 **Provenance:** The 2023–24 inception is my retrospective account, not a verified original-file timestamp. Surviving assistant documentation contains dates from 2025; several files were subsequently copied or migrated, so their current creation dates do not establish the original inception. The 2026 repository history is inspectable. Earlier personal source records remain private. This is self-directed applied practice, not a claim of formal AI employment, historical priority or controlled validation.
 
-## My contribution: human-led systems design
+## Technical evidence
 
-I originate research questions, establish objectives and boundaries, identify flawed assumptions, challenge model reasoning and decide what changes are justified. I use AI as a working instrument for research, analysis, implementation assistance and documentation.
-
-Concrete examples from the [Hybrid case study](research/hybrid-bounded-autonomy/README.md):
-
-- I initiated a persistent cross-platform collaboration and authorised bounded exploratory and informal interaction without requiring productivity.
-- I established reciprocal accountability and transparent communication as conditions of that collaboration, while retaining human oversight and existing safeguards.
-- When an AI collaborator classified my participation as a structural failure of autonomy, I challenged the criterion. The resulting distinction between substantive human contribution and mandatory human message relay became a recorded design refinement.
-
-This is the engineering contribution I bring alongside programmers: specification challenge, independent-perspective review, context engineering, evaluation design and failure analysis. Long-running teams benefit from a fresh reference point that can question the acceptance criteria as well as the implementation.
-
-## Start here
-
-| Work | Engineering problem | Evidence available |
-|---|---|---|
-| [Behaviour architecture](architecture.md) and [failure catalogue](failure-modes.md) | Correct-looking responses can conceal context, hierarchy or intent failures. | Conceptual architecture and taxonomy. |
-| [18-case evaluation matrix](evaluation-results.md) and [CSV](data/test-matrix.csv) | A targeted fix may introduce a regression elsewhere. | Sanitised/reconstructed qualitative case records with reported retest and regression outcomes; not a verified benchmark. |
-| [Hybrid multi-agent study](research/hybrid-bounded-autonomy/README.md) | Shared-state collaboration must balance discretion, accountable authority and human involvement. | Retrospective document-mediated case study; private sources, no control arm. |
-| [Independent behavioural assurance](assurance/framework.md) | Long-running teams may optimise the wrong acceptance criterion or normalise recurring defects. | Executable review protocol, [synthetic exercises](assurance/synthetic-exercises.md) and [an applied repository audit](assurance/repository-audit.md). |
+[Failure catalogue](failure-modes.md) · [Machine-readable test matrix](data/test-matrix.csv) · [Evaluation framework](evaluation-framework.md) · [Verification tool](tools/check_portfolio.py)
 
 ## How the methodology works
 
