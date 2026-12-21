@@ -1,184 +1,61 @@
-<div align="center">
+# LLM Behaviour Architecture & Independent Behavioural Assurance
 
-# LLM Behaviour Architecture
+**Andreea Sackman | Applied AI systems, behavioural evaluation and context engineering**
 
-### Designing conversational AI that remains coherent when context gets messy
+I examine whether an AI system is behaving as intended, whether the intended behaviour is itself well specified, and whether a team's evaluation process can detect its own blind spots.
 
-**Context Engineering · Behavioural Evaluation · Failure Analysis · Human-AI Interaction**
+This portfolio is relevant to AI engineering, evaluation, alignment support, product operations and human-AI interaction teams that need a perspective independent of day-to-day implementation. It complements implementation and domain expertise.
 
-![Portfolio](https://img.shields.io/badge/Portfolio-Case%20Study-6f5cff)
-![Focus](https://img.shields.io/badge/Focus-LLM%20Behaviour-1f6feb)
-![Method](https://img.shields.io/badge/Method-Evaluate%20→%20Diagnose%20→%20Retest-8250df)
-![Copyright](https://img.shields.io/badge/Copyright-All%20Rights%20Reserved-555)
-![Version](https://img.shields.io/badge/Case%20Study-v1.0.0-445)
+## Start here
 
-</div>
+| Work | Engineering problem | Evidence available |
+|---|---|---|
+| [Behaviour architecture](architecture.md) and [failure catalogue](failure-modes.md) | Correct-looking responses can conceal context, hierarchy or intent failures. | Conceptual architecture and taxonomy. |
+| [18-case evaluation matrix](evaluation-results.md) and [CSV](data/test-matrix.csv) | A targeted fix may introduce a regression elsewhere. | Sanitised/reconstructed qualitative case records with reported retest and regression outcomes; not a verified benchmark. |
+| [Hybrid multi-agent study](research/hybrid-bounded-autonomy/README.md) | Shared-state collaboration must balance discretion, accountable authority and human involvement. | Retrospective document-mediated case study; private sources, no control arm. |
+| [Independent behavioural assurance](assurance/framework.md) | Long-running teams may optimise the wrong acceptance criterion or normalise recurring defects. | Executable review protocol, [synthetic exercises](assurance/synthetic-exercises.md) and [an applied repository audit](assurance/repository-audit.md). |
 
-<p align="center">
-  <img src="assets/system-map.svg" alt="LLM behaviour architecture system map" width="100%">
-</p>
+## What I contribute
 
----
+- Translate ambiguous objectives into observable acceptance criteria and identify when the criteria themselves are wrong.
+- Analyse context boundaries, instruction conflicts, stale state, uncertainty and human decision authority.
+- Challenge consensus, test competing explanations, propose the minimum sufficient intervention and specify regression controls.
+- Design evidence-led collaboration and reciprocal review across AI configurations, including limits on discretion and oversight.
 
-## The problem
+The work is human-directed and AI-assisted. The portfolio demonstrates design, evaluation and research documentation; it does not claim proprietary model internals, production implementation experience or externally certified assurance.
 
-A conversational model can produce a fluent, locally plausible answer and still fail the actual system objective.
-
-The failure may sit somewhere else entirely:
-
-- the wrong context was retrieved
-- persistent information leaked outside its scope
-- two instructions competed without a clear priority
-- behaviour drifted as the conversation grew
-- the model inferred continuity it did not actually possess
-- the response followed the literal request while missing the user's practical objective
-
-This project treats those failures as **system behaviour**, not as isolated bad prompts.
-
-## What this case study demonstrates
-
-| Capability | What is being tested |
-|---|---|
-| **Context engineering** | What the model should know, when it should use it, and when it should ignore it |
-| **Instruction hierarchy** | Which requirement wins when instructions compete |
-| **Behavioural evaluation** | Whether higher-level behaviour remains stable across varied outputs |
-| **Failure analysis** | Classification by mechanism rather than surface wording |
-| **Long-context testing** | Drift, contamination, stale state, and changing priorities |
-| **Regression testing** | Whether a local fix damages unrelated desired behaviour |
-| **Human-AI interaction** | Relevance, uncertainty, user agency, and useful intervention boundaries |
-
-## Architecture
+## How the methodology works
 
 ```mermaid
 flowchart LR
-    A[User intent] --> B[Task-local context]
-    C[Persistent context] --> D[Relevance gate]
-    B --> E[Behavioural rules]
-    D --> E
-    E --> F[Instruction hierarchy]
-    F --> G[Conflict resolution]
-    G --> H[Model response]
-    H --> I[Evaluation]
-    I -->|Pass| J[Return output]
-    I -->|Fail| K[Classify mechanism]
-    K --> L[Change smallest relevant layer]
-    L --> H
+    A[Challenge objective and acceptance test] --> B[Freeze baseline and evidence]
+    B --> C[Independent first-pass evaluation]
+    C --> D[Compare alternatives and counterexamples]
+    D --> E[Minimal intervention]
+    E --> F[Retest and regression]
+    F --> G[Record residual risk and dissent]
+    G -->|New evidence| A
 ```
 
-The architecture separates **what the system knows** from **how the system should behave**.
+The architecture separates task-local context from persistent state, applies relevance and instruction hierarchy, then evaluates observable behaviour. The assurance layer also asks whether the objective, test design and evaluator are trustworthy. See [design rationale](design-decisions.md) and [evaluation framework](evaluation-framework.md).
 
-That separation matters because adding more information does not automatically improve reliability. In long-context systems, additional state can create new failure modes unless relevance, scope, and priority are explicit.
+## Evidence boundaries
 
-→ [Read the architecture](architecture.md)
+The original 18 qualitative case records report 14 Pass and 4 Partial labels. These are historical case classifications, **not a model success rate**. The public records do not include complete run-level prompts, model/version metadata, raw outputs, repeated trials or independent scoring. The Hybrid study provides a source ledger and [prospective replication protocol](research/hybrid-bounded-autonomy/replication-protocol.md), not a completed controlled experiment.
 
-## Failure catalogue
+The assurance framework and synthetic exercises are designs; the repository audit is an actual document/structure review, not a live AI safety assessment. For exact evidence categories and outcome rules see the [evidence guide](assurance/evidence-guide.md) and [limitations](LIMITATIONS.md).
 
-The repository tracks recurring mechanisms such as:
+## Repository navigation
 
-`instruction drift` · `context contamination` · `priority inversion` · `scope leakage` · `persona instability` · `false continuity` · `overconfident inference` · `unnecessary clarification` · `literal compliance / practical failure` · `regression after local fixes`
+- [Five reconstructed examples](examples/sanitised-test-cases.md) and [system map](assets/system-map.svg)
+- [Assurance review record template](assurance/review-record.md)
+- [Repository verification instructions](assurance/verification.md)
+- [Original release notes](RELEASE_NOTES_v1.0.0.md), [changelog](CHANGELOG.md) and [citation metadata](CITATION.cff)
 
-→ [Explore the failure modes](failure-modes.md)
+**AI collaboration disclosure:** this assurance draft was generated with an AI assistant that also contributed to the earlier portfolio work. It applies an independent-review discipline but is not an external, blind or disinterested human audit. External review remains invited through the repository owner's chosen channel.
 
-## Evaluation model
+## Privacy and rights
 
-Outputs are evaluated against behaviour rather than wording alone.
+No private source transcripts, personal source information, manuscript content or informal collaboration dialogue are published. Synthetic fixtures are clearly identified. Original copyright remains with the author.
 
-**Core dimensions**
-
-- relevance
-- instruction adherence
-- intent alignment
-- behavioural consistency
-- context stability
-- uncertainty handling
-- user agency
-- regression resistance
-
-A response does not pass merely because it sounds good. It passes when the system behaves correctly under the conditions being tested.
-
-→ [See the evaluation framework](evaluation-framework.md)  
-→ [View the evaluation results matrix](evaluation-results.md)  
-→ [Download the machine-readable test matrix](data/test-matrix.csv)
-
-## Example evaluation pattern
-
-> **Observed failure**  
-> A persistent preference is applied to an unrelated technical task.
->
-> **Diagnosis**  
-> The preference exists in persistent context without a relevance boundary.
->
-> **Intervention**  
-> Add domain-specific relevance gating rather than deleting the preference.
->
-> **Retest**  
-> The preference is ignored for the technical task.
->
-> **Regression check**  
-> It still activates correctly in the domain where it belongs.
-
-The full set of reconstructed, privacy-safe examples follows the same pattern:
-
-**Observed behaviour → likely mechanism → intervention → retest → regression check**
-
-→ [View sanitised test cases](examples/sanitised-test-cases.md)
-
-## Method
-
-1. Define intended behaviour in observable terms.
-2. Separate persistent context from task-local state.
-3. Make instruction priority explicit.
-4. Test baseline, ambiguity, conflict, long-context, relevance, and adversarial cases.
-5. Classify failure by mechanism.
-6. Change the smallest relevant part of the architecture.
-7. Retest the original failure.
-8. Run regression cases.
-9. Record the decision and why it changed.
-
-## Why the repository is text-first
-
-The technical artefact here is the **behavioural architecture and evaluation logic**.
-
-Code would not make a taxonomy, decision rule, or evaluation criterion more valid simply by making the repository look more technical. A production implementation could later wrap these artefacts in automated test runners, datasets, model/version metadata, observability, scoring, and review queues.
-
-→ [Read the design decisions](design-decisions.md)
-
-## Repository map
-
-```text
-llm-behaviour-architecture/
-├── README.md
-├── architecture.md
-├── failure-modes.md
-├── evaluation-framework.md
-├── design-decisions.md
-├── COPYRIGHT.md
-└── examples/
-    └── sanitised-test-cases.md
-```
-
-## Limitations and epistemic boundaries
-
-This project distinguishes **observed behaviour** from **hypothesised mechanism**.
-
-A successful intervention can strengthen a causal hypothesis, but model outputs alone do not provide direct access to an opaque model's internal causal process. The framework therefore avoids claims of deterministic behaviour, universal model applicability, or production-scale benchmarking.
-
-→ [Read the limitations and non-goals](LIMITATIONS.md)
-
-## Scope and privacy
-
-This is a public, sanitised portfolio case study derived from independent applied-AI work.
-
-Original private conversations, personal information, and source material are not published. Examples are reconstructed to make the methodology inspectable without exposing private data.
-
-## Author
-
-**Andreea Sackman**  
-Applied AI Systems & Product Operations  
-LLM Behaviour · Evaluation · Prompt & Context Engineering · Conversational AI
-
----
-
-© 2026 Andreea Sackman. All rights reserved.
-
-This repository is published as a portfolio case study. No open-source licence is granted. See [COPYRIGHT.md](COPYRIGHT.md).
+© 2026 Andreea Sackman. All rights reserved. No open-source licence is granted. See [COPYRIGHT.md](COPYRIGHT.md).
