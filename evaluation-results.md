@@ -1,5 +1,7 @@
 # Evaluation Results
 
+> **Evidence status (assurance review, 21 December 2026):** Historical sanitised/reconstructed qualitative records. The existing labels and case text are retained below. Complete run-level inputs, model/configuration versions, raw outputs, repeated trials and independent scoring are not available in the public repository. The recorded 14 Pass and 4 Partial labels are not a measured model success rate. See the [evidence guide](assurance/evidence-guide.md) for interpretation. No behavioural retest was performed during the repository audit.
+
 This matrix operationalises the behavioural framework in this repository.
 
 The cases below are **sanitised or reconstructed from recurring patterns observed during independent LLM behaviour work**. They are designed to demonstrate the evaluation method without publishing private conversations, personal data, or proprietary source material.
