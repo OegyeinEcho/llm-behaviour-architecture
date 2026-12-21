@@ -6,6 +6,19 @@ I examine whether an AI system behaves as intended, whether that intention is co
 
 **My professional value is knowing what to investigate, when further evidence is needed, where and how to obtain it, which tools to apply, and how to judge and integrate the results.** Knowing how to write code and knowing how to direct, challenge and evaluate a system are equally valuable, complementary capabilities. Neither substitutes for the other.
 
+## Applied AI practice since 2023
+
+My work with AI began in mid-2023 to early 2024 as self-directed experimentation with capability, context, limitations and practical problem-solving. I sought to integrate AI into real workflows and adapt its behaviour to the user's needs. This repository formalises that ongoing practice; it is not the starting point.
+
+| Period | Development |
+|---|---|
+| Mid-2023 to early 2024 | Exploratory learning and iteration: challenge system behaviour, identify limitations, test instructions and adapt assistance to practical objectives. |
+| 2024–2025 | Iterative development of a customised personal assistant, including context retention, adaptive communication, structured task delegation and memory organisation. |
+| 2025 | Surviving private documentation describes specialised assistant roles, behavioural directives, context optimisation, memory compression and task support. |
+| 2026 | Formal behavioural architecture, qualitative evaluation records, cross-platform collaboration research and independent behavioural assurance methodology. |
+
+**Provenance:** The 2023–24 inception is my retrospective account, not a verified original-file timestamp. Surviving assistant documentation contains dates from 2025; several files were subsequently copied or migrated, so their current creation dates do not establish the original inception. The 2026 repository history is inspectable. Earlier personal source records remain private. This is self-directed applied practice, not a claim of formal AI employment, historical priority or controlled validation.
+
 ## My contribution: human-led systems design
 
 I originate research questions, establish objectives and boundaries, identify flawed assumptions, challenge model reasoning and decide what changes are justified. I use AI as a working instrument for research, analysis, implementation assistance and documentation.
