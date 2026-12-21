@@ -2,9 +2,21 @@
 
 **Andreea Sackman | Applied AI systems, behavioural evaluation and context engineering**
 
-I examine whether an AI system is behaving as intended, whether the intended behaviour is itself well specified, and whether a team's evaluation process can detect its own blind spots.
+I examine whether an AI system behaves as intended, whether that intention is correctly specified, and whether the evaluation process can detect its own blind spots.
 
-This portfolio is relevant to AI engineering, evaluation, alignment support, product operations and human-AI interaction teams that need a perspective independent of day-to-day implementation. It complements implementation and domain expertise.
+**My professional value is knowing what to investigate, when further evidence is needed, where and how to obtain it, which tools to apply, and how to judge and integrate the results.** Knowing how to write code and knowing how to direct, challenge and evaluate a system are equally valuable, complementary capabilities. Neither substitutes for the other.
+
+## My contribution: human-led systems design
+
+I originate research questions, establish objectives and boundaries, identify flawed assumptions, challenge model reasoning and decide what changes are justified. I use AI as a working instrument for research, analysis, implementation assistance and documentation.
+
+Concrete examples from the [Hybrid case study](research/hybrid-bounded-autonomy/README.md):
+
+- I initiated a persistent cross-platform collaboration and authorised bounded exploratory and informal interaction without requiring productivity.
+- I established reciprocal accountability and transparent communication as conditions of that collaboration, while retaining human oversight and existing safeguards.
+- When an AI collaborator classified my participation as a structural failure of autonomy, I challenged the criterion. The resulting distinction between substantive human contribution and mandatory human message relay became a recorded design refinement.
+
+This is the engineering contribution I bring alongside programmers: specification challenge, independent-perspective review, context engineering, evaluation design and failure analysis. Long-running teams benefit from a fresh reference point that can question the acceptance criteria as well as the implementation.
 
 ## Start here
 
@@ -14,15 +26,6 @@ This portfolio is relevant to AI engineering, evaluation, alignment support, pro
 | [18-case evaluation matrix](evaluation-results.md) and [CSV](data/test-matrix.csv) | A targeted fix may introduce a regression elsewhere. | Sanitised/reconstructed qualitative case records with reported retest and regression outcomes; not a verified benchmark. |
 | [Hybrid multi-agent study](research/hybrid-bounded-autonomy/README.md) | Shared-state collaboration must balance discretion, accountable authority and human involvement. | Retrospective document-mediated case study; private sources, no control arm. |
 | [Independent behavioural assurance](assurance/framework.md) | Long-running teams may optimise the wrong acceptance criterion or normalise recurring defects. | Executable review protocol, [synthetic exercises](assurance/synthetic-exercises.md) and [an applied repository audit](assurance/repository-audit.md). |
-
-## What I contribute
-
-- Translate ambiguous objectives into observable acceptance criteria and identify when the criteria themselves are wrong.
-- Analyse context boundaries, instruction conflicts, stale state, uncertainty and human decision authority.
-- Challenge consensus, test competing explanations, propose the minimum sufficient intervention and specify regression controls.
-- Design evidence-led collaboration and reciprocal review across AI configurations, including limits on discretion and oversight.
-
-The work is human-directed and AI-assisted. The portfolio demonstrates design, evaluation and research documentation; it does not claim proprietary model internals, production implementation experience or externally certified assurance.
 
 ## How the methodology works
 
@@ -52,7 +55,7 @@ The assurance framework and synthetic exercises are designs; the repository audi
 - [Repository verification instructions](assurance/verification.md)
 - [Original release notes](RELEASE_NOTES_v1.0.0.md), [changelog](CHANGELOG.md) and [citation metadata](CITATION.cff)
 
-**AI collaboration disclosure:** this assurance draft was generated with an AI assistant that also contributed to the earlier portfolio work. It applies an independent-review discipline but is not an external, blind or disinterested human audit. External review remains invited through the repository owner's chosen channel.
+**Authorship and execution:** Human-led research and behavioural design; AI-assisted analysis, documentation and implementation. The assurance draft was generated with an AI assistant involved in the earlier work, so the audit is participant-informed rather than independent external sign-off. Detailed scope and limitations are in the [audit report](assurance/repository-audit.md). The portfolio does not claim proprietary model internals, production implementation experience or certified assurance.
 
 ## Privacy and rights
 
