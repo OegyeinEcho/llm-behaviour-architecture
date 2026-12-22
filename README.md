@@ -2,34 +2,26 @@
 
 **AI Behavioural Architecture & Evaluation**
 
-Applied AI practice since 2023 · Human-led systems design · Context engineering
+Self-directed AI practice since 2023 · LLM evaluation · AI quality assurance · Context engineering
 
-I help AI teams identify behavioural failures, challenge acceptance criteria and improve reliability. My contribution complements software engineering: I identify what needs investigating, locate and assess evidence, select the right tools and evaluate the resulting behaviour.
+I design tests for long-context conversations, classify failures and challenge the criteria used to judge AI responses. In [Hybrid](research/hybrid-bounded-autonomy/evidence-ledger.md), I challenged an AI reviewer’s conclusion that my participation showed a failure of autonomy. My question was whether collaborators could exchange information without a human forwarding their messages.
 
-## Core competencies
+## Core competencies and selected projects
 
-- **LLM evaluation & quality assurance:** behavioural tests, failure classification and regression analysis.
-- **Prompt & context engineering:** instruction hierarchy, memory relevance and long-context stability.
-- **AI behavioural assurance:** specification challenge, evaluator bias and independent-perspective review.
-- **Human-AI interaction & agent governance:** collaboration design, user agency and reciprocal accountability.
-
-## Selected projects
-
-| Project | Evidence and contribution |
-|---|---|
-| [LLM behaviour architecture](architecture.md) | Designed a context and instruction framework; [18 qualitative case records](evaluation-results.md) and [five reconstructed examples](examples/sanitised-test-cases.md). |
-| [Independent behavioural assurance](assurance/framework.md) | Developed a specification-challenge methodology, [12 repository audit findings](assurance/repository-audit.md) and [10 synthetic exercises](assurance/synthetic-exercises.md). |
-| [Hybrid multi-agent collaboration](research/hybrid-bounded-autonomy/README.md) | Designed cross-platform collaboration and governance; challenged an AI's flawed autonomy criterion, producing a documented design refinement. [Evidence ledger](research/hybrid-bounded-autonomy/evidence-ledger.md). |
-
-Evidence includes reconstructed qualitative cases, a participant-informed document audit and a retrospective case study. See [evidence boundaries](#evidence-boundaries) for validation status.
+| Competency | Decision or evaluation question | Evidence and status |
+|---|---|---|
+| LLM evaluation and regression testing | Does a fix preserve behaviour that already works? | [18 historical qualitative cases](evaluation-results.md), including four Partial outcomes, and [five reconstructed examples](examples/sanitised-test-cases.md). |
+| Prompt and context engineering | My [context framework](architecture.md) separates current instructions from persistent preferences. Which constraints still apply? | [Historical matrix](data/test-matrix.csv), cases LBA-011 and LBA-016. Mechanisms remain hypotheses. |
+| Behavioural assurance | Does the acceptance test capture the user's goal? Could evaluator bias mask a failure? | [12 findings from a participant-informed document audit](assurance/repository-audit.md). [Completed consistency checks](assurance/verification.md) cover files and labels. [10 synthetic exercises](assurance/synthetic-exercises.md) are proposed model tests. |
+| Human-AI interaction and agent governance | Can participants challenge the owner while the owner retains decision authority? | [Hybrid collaboration](research/hybrid-bounded-autonomy/README.md), a retrospective case study. [Replication](research/hybrid-bounded-autonomy/replication-protocol.md) is proposed. |
 
 ## My contribution: human-led systems design
 
-I originate research questions, establish objectives and boundaries, identify flawed assumptions, challenge model reasoning and decide what changes are justified. AI assists with research, analysis, implementation and documentation.
+I set the research questions, select tools, challenge assumptions and decide which changes the evidence justifies. AI assists with research, analysis, implementation and documentation.
 
-In Hybrid, I initiated persistent cross-platform collaboration, authorised bounded exploratory and informal interaction without requiring productivity, and established reciprocal accountability and transparent communication. When an AI collaborator classified my participation as a structural failure of autonomy, I challenged the criterion. The distinction between substantive human contribution and mandatory human message relay became a recorded design refinement.
+I set the boundaries for optional exploration and informal interaction in Hybrid. [Evidence ledger entry H12](research/hybrid-bounded-autonomy/evidence-ledger.md) records my challenge to the original autonomy criterion. A reviewer can now ask separately who initiated an exchange, who carried the message and who contributed an idea. The [synthetic exercise IBA-05](assurance/synthetic-exercises.md) illustrates how to test the distinction.
 
-Knowing what to investigate, when evidence is needed, where and how to obtain it, which tools to apply and how to judge the results is complementary to knowing how to implement the system in code. Neither capability substitutes for the other.
+My work complements software engineering. For example, I look for both sides of a context error. A fix that stops an assistant repeating an outdated preference might also make it forget a valid constraint. The two historical cases above illustrate why I would test both directions.
 
 ## Applied AI practice since 2023
 
@@ -49,6 +41,8 @@ My work with AI began in mid-2023 to early 2024 as self-directed experimentation
 [Failure catalogue](failure-modes.md) · [Machine-readable test matrix](data/test-matrix.csv) · [Evaluation framework](evaluation-framework.md) · [Verification tool](tools/check_portfolio.py)
 
 ## How the methodology works
+
+The [assurance framework](assurance/framework.md) calls for an independent first pass. The portfolio audit used a reviewer involved in earlier work. External review remains open.
 
 ```mermaid
 flowchart LR
@@ -72,11 +66,12 @@ The assurance framework and synthetic exercises are designs; the repository audi
 ## Repository navigation
 
 - [Five reconstructed examples](examples/sanitised-test-cases.md) and [system map](assets/system-map.svg)
+- [Contextual calibration and source credibility](assurance/contextual-calibration.md) (proposed experiment, no results)
 - [Assurance review record template](assurance/review-record.md)
 - [Repository verification instructions](assurance/verification.md)
 - [Original release notes](RELEASE_NOTES_v1.0.0.md), [changelog](CHANGELOG.md) and [citation metadata](CITATION.cff)
 
-**Authorship and execution:** Human-led research and behavioural design; AI-assisted analysis, documentation and implementation. The assurance draft was generated with an AI assistant involved in the earlier work, so the audit is participant-informed rather than independent external sign-off. Detailed scope and limitations are in the [audit report](assurance/repository-audit.md). The portfolio does not claim proprietary model internals, production implementation experience or certified assurance.
+**Authorship and execution:** Human-led research and behavioural design; AI-assisted analysis, documentation and implementation. See the [audit disposition](assurance/repository-audit.md#disposition-22-december-2026) for the merge record and open validation work. The portfolio does not claim proprietary model internals, production implementation experience or certified assurance.
 
 ## Privacy and rights
 
