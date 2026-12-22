@@ -1,6 +1,6 @@
 # Verification instructions
 
-From a checkout of this audit branch, run:
+From the root of the revision under review, run the checker and record the commit SHA alongside its output.
 
 ```sh
 python3 tools/check_portfolio.py
@@ -8,11 +8,13 @@ python3 tools/check_portfolio.py
 
 This standard-library script checks CSV field widths and headers, unique IDs, summary outcome agreement, allowed historical labels and existence of simple relative Markdown/HTML link targets inside the repository. It does not check external websites, fragment anchors, arbitrary Markdown syntax, visual rendering, hidden data, actual model runs, statistical validity or original private evidence.
 
-For branch integrity, compare to the frozen research baseline `50fc480559da75575973f31263381236d38907e8` and main baseline `d5609a42e4428bfd7f38280be110ca38f51b41c6`. Inspect the diff and original blob hashes, not just commit counts. The audit branch is based on the research tip, with both existing branches preserved.
+## Reproducing the historical audit comparison
+
+Compare the merged portfolio to the frozen research baseline `50fc480559da75575973f31263381236d38907e8` and main baseline `d5609a42e4428bfd7f38280be110ca38f51b41c6`. Inspect the diff and original blob hashes, not just commit counts. The commands below pin the [PR #1 merge](https://github.com/OegyeinEcho/llm-behaviour-architecture/pull/1) so later changes cannot alter the comparison.
 
 ```sh
-git diff --name-status 50fc480559da75575973f31263381236d38907e8 HEAD
-git diff 50fc480559da75575973f31263381236d38907e8 HEAD -- COPYRIGHT.md CITATION.cff data/test-matrix.csv research/
+git diff --name-status 50fc480559da75575973f31263381236d38907e8 bc6d9a0b37f546183e64ad5f261e7b522240c42a
+git diff 50fc480559da75575973f31263381236d38907e8 bc6d9a0b37f546183e64ad5f261e7b522240c42a -- COPYRIGHT.md CITATION.cff data/test-matrix.csv research/
 ```
 
 The second command should print nothing. Check the original detailed matrix text after the short new interpretation notice. Review new text for private identifiers, manuscript material and SOC dialogue; a heuristic scan is not proof of absence.
