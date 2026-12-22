@@ -83,3 +83,9 @@ Regression checklist: compare the new branch against the frozen Hybrid parent; c
 6. Owner decides version bump and release metadata only after accepting changes. The present branch is a research draft.
 
 Reopen this audit on a changed claim, new empirical evidence, material framework revision, or independent review. No issue is closed as a model-behaviour finding merely because documentation improved.
+
+## Disposition, 22 December 2026
+
+[PR #1](https://github.com/OegyeinEcho/llm-behaviour-architecture/pull/1) merged into `main` on 21 December at 15:25 UTC in [bc6d9a0](https://github.com/OegyeinEcho/llm-behaviour-architecture/commit/bc6d9a0b37f546183e64ad5f261e7b522240c42a). This resolves the original branch decision in Gate 8, item 1. The branch restrictions and pending approval above describe the historical review. For the entry point assessed in A01 and A03, see the [baseline README](https://github.com/OegyeinEcho/llm-behaviour-architecture/blob/d5609a42e4428bfd7f38280be110ca38f51b41c6/README.md).
+
+The merge published the documents. The assurance method remains Draft 0.1 and Hybrid remains a retrospective research draft. The release decision in item 6 is separate. A07 remains open because the reviewer contributed to earlier work. The [recorded checks](verification.md) establish structural consistency only. Independent assessment, model trials, follow-up on the four Partial cases, reader testing and controlled Hybrid replication remain open in this record. No historical outcome has been rescored.
